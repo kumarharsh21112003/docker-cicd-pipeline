@@ -1,0 +1,35 @@
+{
+  "name": "Docker CI/CD Pipeline",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "mongodb.mongodb-vscode"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "postCreateCommand": "echo '🐳 Docker CI/CD Pipeline Ready!' && docker --version",
+  "forwardPorts": [80, 3000, 5000, 8081, 8082],
+  "portsAttributes": {
+    "80": { "label": "Nginx (Main)", "onAutoForward": "openBrowser" },
+    "3000": { "label": "Frontend" },
+    "5000": { "label": "Backend API" },
+    "8081": { "label": "Mongo Express" },
+    "8082": { "label": "Redis Commander" }
+  },
+  "remoteUser": "vscode"
+}
